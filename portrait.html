@@ -21,29 +21,29 @@
   </header>
   <main>
     <div class="gallery">
-      <img src="images/portrait/20240922-IMG_2092-2.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_GABOU_01.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_JUSTIN_01.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_JUSTIN_02.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_JUSTIN_04.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_JUSTIN_06.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_JUSTIN_07.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_JUSTIN_08.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/CFP_JUSTIN_09.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/IMG_0711.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/IMG_0976-1.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/IMG_1786.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/IMG_2990.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/IMG_8432.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/googly_01.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/martin-6864.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/matei-linkedin-1.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/matei-linkedin-4.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/minoune.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/misty.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/raph--4.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/raph--5.jpg" alt="Portrait photo" loading="lazy">
-      <img src="images/portrait/raph--6.jpg" alt="Portrait photo" loading="lazy">
+      <img src="images/portrait/20240922-IMG_2092-2.jpg" width="1935" height="2902" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_GABOU_01.jpg" width="2336" height="3271" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_JUSTIN_01.jpg" width="2336" height="3271" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_JUSTIN_02.jpg" width="2266" height="3172" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_JUSTIN_04.jpg" width="2336" height="3271" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_JUSTIN_06.jpg" width="2004" height="2806" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_JUSTIN_07.jpg" width="2086" height="2920" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_JUSTIN_08.jpg" width="2212" height="3097" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/CFP_JUSTIN_09.jpg" width="2081" height="2913" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/IMG_0711.jpg" width="2800" height="2000" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/IMG_0976-1.jpg" width="2000" height="2800" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/IMG_1786.jpg" width="2416" height="1359" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/IMG_2990.jpg" width="1935" height="2903" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/IMG_8432.jpg" width="3000" height="2000" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/googly_01.jpg" width="2800" height="2000" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/martin-6864.jpg" width="1836" height="2448" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/matei-linkedin-1.jpg" width="1614" height="2260" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/matei-linkedin-4.jpg" width="1755" height="2456" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/minoune.jpg" width="2638" height="1978" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/misty.jpg" width="2000" height="3000" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/raph--4.jpg" width="1914" height="2871" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/raph--5.jpg" width="1930" height="2895" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
+      <img src="images/portrait/raph--6.jpg" width="1918" height="2877" alt="Portrait photo" loading="lazy" onload="this.classList.add('loaded')">
     </div>
   </main>
   <footer>
@@ -55,6 +55,7 @@
   </div>
   <script>
     document.querySelectorAll(".gallery img").forEach(img => {
+      if (img.complete) img.classList.add("loaded");
       img.addEventListener("click", () => {
         document.getElementById("lightbox-img").src = img.src;
         document.getElementById("lightbox").style.display = "flex";

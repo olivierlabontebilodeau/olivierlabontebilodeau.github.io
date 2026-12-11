@@ -157,3 +157,17 @@ footer {
   .gallery { column-count: 1; }
   .top-insta { top: 18px; right: 20px; }
 }
+
+/* Smooth Fade-In & Prevent Layout Shift */
+.gallery img {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gallery img.loaded {
+  opacity: 1;
+}
+
+.gallery img.loaded:hover {
+  opacity: 0.88;
+}

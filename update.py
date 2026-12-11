@@ -1,4 +1,4 @@
-import os, glob
+import os, glob, subprocess
 
 folders = [d for d in os.listdir("images") if os.path.isdir(os.path.join("images", d))]
 outlines_folder = next((d for d in folders if d.lower() not in ["home", "events", "portrait"]), "outlines")
@@ -10,6 +10,15 @@ pages = [
     ("outlines.html", outlines_folder, "Outlines: Project"),
 ]
 
+def get_size(path):
+    try:
+        out = subprocess.check_output(["sips", "-g", "pixelWidth", "-g", "pixelHeight", path], stderr=subprocess.DEVNULL).decode()
+        w = next(line.split(":")[1].strip() for line in out.splitlines() if "pixelWidth" in line)
+        h = next(line.split(":")[1].strip() for line in out.splitlines() if "pixelHeight" in line)
+        return f' width="{w}" height="{h}"'
+    except Exception:
+        return ""
+
 s = chr(47)
 insta_user = "olivierlb_"
 insta_url = "https:" + s + s + "www." + "instagr" + "am." + "com" + s + insta_user + s
@@ -19,11 +28,11 @@ logo_html = """<img src="images/logo.png" alt="Olivier Labonté-Bilodeau" class=
 
 for filename, folder, title in pages:
     imgs = sorted([f for f in glob.glob(f"images/{folder}/*") if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))])
-    img_tags = "\n      ".join([f"<img src=\"{img}\" alt=\"{title} photo\" loading=\"lazy\">" for img in imgs])
+    img_tags = "\n      ".join([f'<img src="{img}"{get_size(img)} alt="{title} photo" loading="lazy" onload="this.classList.add(\'loaded\')">' for img in imgs])
     nav_items = []
     for p_file, _, p_title in pages:
-        active = " class=\"active\"" if p_file == filename else ""
-        nav_items.append(f"<li><a href=\"{p_file}\"{active}>{p_title}</a></li>")
+        active = ' class="active"' if p_file == filename else ""
+        nav_items.append(f'<li><a href="{p_file}"{active}>{p_title}</a></li>')
     nav_html = "\n        ".join(nav_items)
     
     html = f"""<!DOCTYPE html>
@@ -58,6 +67,7 @@ for filename, folder, title in pages:
   </div>
   <script>
     document.querySelectorAll(".gallery img").forEach(img => {{
+      if (img.complete) img.classList.add("loaded");
       img.addEventListener("click", () => {{
         document.getElementById("lightbox-img").src = img.src;
         document.getElementById("lightbox").style.display = "flex";
@@ -68,4 +78,4 @@ for filename, folder, title in pages:
 </html>"""
     with open(filename, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"{filename}: {len(imgs)} photos loaded from images/{folder}")
+    print(f"{filename}: {len(imgs)} photos sized & updated")
